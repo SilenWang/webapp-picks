@@ -8,7 +8,7 @@ description:
 review:
   en: "A very interesting local network file sharing app. Slightly inconvenient for transferring large files or multiple files."
   zh: "非常有意思的局域网穿文件应用, 传大文件和多个文件稍有不便"
-url: https://snapdrop.net/
+url: https://www.snap-drop.net/
 icon: https://www.snap-drop.net/images/android-chrome-192x192.png
 pwaSupported: true
 selfhosted: true
