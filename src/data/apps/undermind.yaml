@@ -1,0 +1,25 @@
+id: undermind
+name:
+  en: Undermind
+  zh: Undermind
+description:
+  en: "AI co-researcher for scientific literature. Automatically searches papers, traces citation chains, and generates research reports with fully cited inline references."
+  zh: "面向科学文献的 AI 共同研究员。自动搜索相关论文、追踪引用链，生成带有完整内联引用信息的研究报告。"
+review:
+  en: "Recommended by my boss — it was the first AI4Sci app I ever used, and honestly, it's still one of the best. It directly searches the literature and generates reports with detailed, complete citations. I'm learning a lot from how it works. Definitely a tool I look up to."
+  zh: "我的领导推荐的AI4Sci应用，是我用过的第一个，能直接检索文献，生成的报告有详细完整引用信息的应用，目前是我学习的对象。"
+url: https://www.undermind.ai/
+icon: https://www.google.com/s2/favicons?domain=undermind.ai&sz=128
+pwaSupported: false
+selfhosted: false
+categories: [ai, office]
+tags:
+  - ai
+  - research
+  - science
+  - papers
+  - literature
+  - citation
+  - academic
+developer: Undermind
+lastUpdated: "2026-06-23"
