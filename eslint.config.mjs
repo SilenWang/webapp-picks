@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Local pixi environments are generated toolchains, not project source.
+    ".pixi/**",
   ]),
 ]);
 
