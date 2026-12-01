@@ -6,14 +6,23 @@ platforms = ["linux-aarch64", "linux-64"]
 version = "0.1.2"
 
 [tasks]
-init = { cmd = 'pixi run "npm install"'}
+# Install JS dependencies exactly as pinned by package-lock.json. Slower than
+# `npm install` on a warm cache but deterministic and does not rewrite the lock.
+init = { cmd = 'npm ci' }
+# Production build entry point for CI / deployment.
+build = { cmd = 'npm run build' }
+lint = { cmd = 'npm run lint' }
+# Serve the build produced by `pixi run build`.
+serve = { cmd = 'npm run start' }
 start = { cmd = 'git worktree add ../proj-{{issue}} -b {{issue}} && cd ../proj-{{issue}} && pixi run init', args = ["issue"]}
 end = { cmd = 'git merge {{issue}} && git worktree remove ../proj-{{issue}} && git branch -d {{issue}}', args = ["issue"]}
-dev = { cmd = 'rm -r .next && npm run dev'}
+dev = { cmd = 'rm -rf .next && npm run dev'}
 
 [dependencies]
+# Pin the toolchain instead of floating on `*`, so every machine uses the
+# Node/npm pair pixi.lock was resolved for (node 25.x / npm 11.x).
+nodejs = '25.*'
 python = '3.12.*'
-nodejs = '*'
 
 [pypi-dependencies]
 browser-use = '*'
