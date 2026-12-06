@@ -198,6 +198,9 @@ const SERVER_PREFS: InitialPrefs = {
 };
 
 let prefsSnapshot: InitialPrefs | null = null;
+/** `location.search` the cached snapshot was read from; a different URL means
+ *  the deep-links are stale (soft navigation), so the snapshot is re-read. */
+let prefsSnapshotSearch: string | null = null;
 const prefsListeners = new Set<() => void>();
 
 function readPrefs(): InitialPrefs {
@@ -213,16 +216,22 @@ function readPrefs(): InitialPrefs {
   }
 
   const params = new URLSearchParams(window.location.search);
-  const category = params.get('category');
+  /* Truthiness, not nullish: `?category=` is an empty deep-link, which the
+     previous implementation ignored. */
+  const category = params.get('category') || null;
   const flag: Flag | null =
     params.get('pwa') === 'true' ? 'pwa' : params.get('selfhosted') === 'true' ? 'self' : null;
-  const query = params.get('search');
+  const query = params.get('search') || null;
 
   return { theme, view, category, flag, query };
 }
 
 function getPrefsSnapshot(): InitialPrefs {
-  if (!prefsSnapshot) prefsSnapshot = readPrefs();
+  const search = window.location.search;
+  if (!prefsSnapshot || prefsSnapshotSearch !== search) {
+    prefsSnapshot = readPrefs();
+    prefsSnapshotSearch = search;
+  }
   return prefsSnapshot;
 }
 
