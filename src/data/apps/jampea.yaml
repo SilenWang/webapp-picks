@@ -9,7 +9,7 @@ review:
   en: "Another new creation from Photopea's author. All I can say is the author is legendary..."
   zh: "Photopea作者的新作品, 我只能说作者NB..."
 url: https://jampea.com/
-icon: https://www.vecpea.com/promo/icon512_jp.png
+icon: /icons/jampea.png
 pwaSupported: false
 selfhosted: false
 categories: [media]

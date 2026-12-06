@@ -9,7 +9,7 @@ review:
   en: "I don't know who came first, Flomo or Memos. But it's open source and lightweight, so I chose it."
   zh: "我也不知道它和Flomo谁先, 但是它开源且轻量, 所以我选它"
 url: https://usememos.com/
-icon: https://raw.githubusercontent.com/usememos/.github/refs/heads/main/assets/logo-rounded.png
+icon: /icons/memos.png
 pwaSupported: false
 selfhosted: true
 selfhostUrl: https://github.com/usememos/memos
