@@ -11,6 +11,7 @@ review:
 url: https://deckedit.com/
 icon: https://deckedit.com/apple-touch-icon.png
 pwaSupported: true
+selfhosted: true
 categories: [tools, office]
 tags:
   - presentation

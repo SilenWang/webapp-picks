@@ -6,7 +6,7 @@ description:
   en: "A free online screen recorder that runs directly in the browser. Records the screen along with system audio or microphone, and lets you download the video right after recording."
   zh: "免费的在线录屏工具，直接在浏览器中使用。支持同步录制屏幕画面与声音（系统声音/麦克风），录制完成后即可下载视频。"
 url: https://www.lupingwang.com/screen-record/
-icon: https://www.lupingwang.com/screen-record/images/logo.png
+icon: /icons/lupingwang.png
 pwaSupported: false
 selfhosted: false
 categories: [media]
