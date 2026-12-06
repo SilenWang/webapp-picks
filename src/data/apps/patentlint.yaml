@@ -1,0 +1,24 @@
+id: patentlint
+name:
+  en: PatentLint
+  zh: PatentLint
+description:
+  en: "Check U.S., European (EPC), Chinese, and Taiwanese patent specifications against USPTO, EPO, CNIPA, and TIPO drafting rules — locally, in your own browser."
+  zh: "在浏览器本地校验美国、欧洲（EPC）、中国、台湾专利说明书是否符合 USPTO、EPO、CNIPA、TIPO 的撰写规范。"
+review:
+  en: "No upload, no account, no install — the file never leaves your device. A handy first pass before filing, though it only checks drafting rules and cannot judge the technical merit of a claim."
+  zh: "不上传文件、无需账号、无需安装，文件不会离开用户设备。适合提交前先过一遍撰写规范，不过它只检查格式规则，判断不了权利要求的技术价值。"
+url: https://patentlint.com/
+icon: https://patentlint.com/apple-touch-icon.png
+pwaSupported: false
+selfhosted: false
+categories: [office, tools]
+tags:
+  - patent
+  - legal
+  - writing
+  - grammar-check
+  - privacy
+  - local-first
+developer: Christopher Chen
+lastUpdated: "2026-12-07"
