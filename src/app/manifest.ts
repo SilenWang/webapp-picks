@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "A curated collection of web applications for FydeOS",
     start_url: "/",
     display: "standalone",
-    background_color: "#ffffff",
-    theme_color: "#2563eb",
+    background_color: "#f6f6f8",
+    theme_color: "#4f46e5",
     icons: [
       {
         src: "/icons/icon-192x192.png",

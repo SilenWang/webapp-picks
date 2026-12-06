@@ -2,7 +2,7 @@
 authors = ["Sylens Wong <qiumin14@163.com>"]
 channels = ["conda-forge", "bioconda", "https://prefix.dev/sylens"]
 name = "webapp-picks"
-platforms = ["linux-aarch64", "linux-64"]
+platforms = ["linux-aarch64", "linux-64", "osx-arm64"]
 version = "0.1.2"
 
 [tasks]

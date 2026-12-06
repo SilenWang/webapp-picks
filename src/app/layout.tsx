@@ -1,10 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SerwistProvider } from "./serwist";
 import "./globals.css";
-
-const inter = Inter({ subsets: ["latin"] });
 
 const BASE_URL = "https://webapp-picks.cc";
 
@@ -73,7 +70,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#2563eb",
+  themeColor: "#4f46e5",
 };
 
 export default function RootLayout({
@@ -107,20 +104,11 @@ export default function RootLayout({
         />
         <script
           dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                var theme = localStorage.getItem('theme');
-                if (theme === 'dark') {
-                  document.documentElement.setAttribute('data-theme', 'dark');
-                } else if (theme === 'light') {
-                  document.documentElement.setAttribute('data-theme', 'light');
-                }
-              })();
-            `,
+            __html: `(function(){try{var p=localStorage.getItem('theme')||'auto';var d=p==='dark'||(p!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');document.documentElement.style.colorScheme=d?'dark':'light';}catch(e){document.documentElement.setAttribute('data-theme','light');}})();`,
           }}
         />
       </head>
-      <body className={inter.className}>
+      <body>
         <SerwistProvider swUrl="/sw.js">{children}</SerwistProvider>
         <Analytics />
       </body>
