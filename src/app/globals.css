@@ -868,7 +868,17 @@ dialog.detail,
 dialog.about {
   padding: 0;
   border: 0;
+  /* Keep the native modal's viewport centering. Tailwind Preflight resets
+     `margin` on every element (`* { margin: 0 }`), which overrides the UA
+     `dialog, dialog:modal { margin: auto }` and pins the modal to the
+     top-left corner. Restore it here, together with the inset pairing that
+     `margin: auto` needs to divide the free space evenly. */
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
   width: min(720px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
   max-height: 88vh;
   border-radius: 16px;
   background: var(--surface);
