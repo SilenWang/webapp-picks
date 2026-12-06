@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -174,6 +174,89 @@ const UI = {
   },
 } as const;
 
+/**
+ * Preferences that only exist in the browser: persisted theme/view plus the
+ * filter deep-links carried in the URL. They are read through an external
+ * store so the shell can pick them up after hydration without setting state
+ * from inside an effect. The server renders the defaults, and React swaps in
+ * the client snapshot once mounted.
+ */
+interface InitialPrefs {
+  theme: ThemePref;
+  view: ViewMode;
+  category: string | null;
+  flag: Flag | null;
+  query: string | null;
+}
+
+const SERVER_PREFS: InitialPrefs = {
+  theme: 'auto',
+  view: 'grid',
+  category: null,
+  flag: null,
+  query: null,
+};
+
+let prefsSnapshot: InitialPrefs | null = null;
+/** `location.search` the cached snapshot was read from; a different URL means
+ *  the deep-links are stale (soft navigation), so the snapshot is re-read. */
+let prefsSnapshotSearch: string | null = null;
+const prefsListeners = new Set<() => void>();
+
+function readPrefs(): InitialPrefs {
+  let theme: ThemePref = 'auto';
+  let view: ViewMode = 'grid';
+  try {
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'light' || savedTheme === 'dark' || savedTheme === 'auto') theme = savedTheme;
+    const savedView = localStorage.getItem('wp_view');
+    if (savedView === 'grid' || savedView === 'list') view = savedView;
+  } catch {
+    /* storage unavailable */
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  /* Truthiness, not nullish: `?category=` is an empty deep-link, which the
+     previous implementation ignored. */
+  const category = params.get('category') || null;
+  const flag: Flag | null =
+    params.get('pwa') === 'true' ? 'pwa' : params.get('selfhosted') === 'true' ? 'self' : null;
+  const query = params.get('search') || null;
+
+  return { theme, view, category, flag, query };
+}
+
+function getPrefsSnapshot(): InitialPrefs {
+  const search = window.location.search;
+  if (!prefsSnapshot || prefsSnapshotSearch !== search) {
+    prefsSnapshot = readPrefs();
+    prefsSnapshotSearch = search;
+  }
+  return prefsSnapshot;
+}
+
+function getServerPrefsSnapshot(): InitialPrefs {
+  return SERVER_PREFS;
+}
+
+function subscribePrefs(onChange: () => void): () => void {
+  const onStorage = () => {
+    prefsSnapshot = null;
+    onChange();
+  };
+  prefsListeners.add(onChange);
+  window.addEventListener('storage', onStorage);
+  return () => {
+    prefsListeners.delete(onChange);
+    window.removeEventListener('storage', onStorage);
+  };
+}
+
+function updatePrefs(patch: Partial<Pick<InitialPrefs, 'theme' | 'view'>>) {
+  prefsSnapshot = { ...getPrefsSnapshot(), ...patch };
+  prefsListeners.forEach((listener) => listener());
+}
+
 function hash(value: string): number {
   let h = 0;
   for (let i = 0; i < value.length; i++) h = (h * 31 + value.charCodeAt(i)) >>> 0;
@@ -222,42 +305,28 @@ export function StoreShell({ apps, categories, locale, dict }: StoreShellProps) 
   const router = useRouter();
   const ui = UI[locale];
 
-  const [category, setCategory] = useState<string>('all');
-  const [flag, setFlag] = useState<Flag>('all');
-  const [query, setQuery] = useState('');
+  /* Persisted theme/view and URL deep-links live in an external store, so the
+     server render and the hydrated client agree without a setState effect. */
+  const prefs = useSyncExternalStore(subscribePrefs, getPrefsSnapshot, getServerPrefsSnapshot);
+
+  const [categoryOverride, setCategory] = useState<string | null>(null);
+  const [flagOverride, setFlag] = useState<Flag | null>(null);
+  const [queryOverride, setQuery] = useState<string | null>(null);
   const [sort, setSort] = useState<SortKey>('featured');
-  const [view, setView] = useState<ViewMode>('grid');
-  const [theme, setTheme] = useState<ThemePref>('auto');
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [aboutOpen, setAboutOpen] = useState(false);
+
+  const category = categoryOverride ?? prefs.category ?? 'all';
+  const flag = flagOverride ?? prefs.flag ?? 'all';
+  const query = queryOverride ?? prefs.query ?? '';
+  const view = prefs.view;
+  const theme = prefs.theme;
 
   const detailRef = useRef<HTMLDialogElement | null>(null);
   const aboutRef = useRef<HTMLDialogElement | null>(null);
   const searchRef = useRef<HTMLInputElement | null>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
-
-  /* Read persisted preferences and URL deep-links after mount. */
-  useEffect(() => {
-    try {
-      const savedTheme = localStorage.getItem('theme');
-      if (savedTheme === 'light' || savedTheme === 'dark' || savedTheme === 'auto') {
-        setTheme(savedTheme);
-      }
-      const savedView = localStorage.getItem('wp_view');
-      if (savedView === 'grid' || savedView === 'list') setView(savedView);
-    } catch {
-      /* storage unavailable */
-    }
-
-    const params = new URLSearchParams(window.location.search);
-    const c = params.get('category');
-    if (c) setCategory(c);
-    if (params.get('pwa') === 'true') setFlag('pwa');
-    else if (params.get('selfhosted') === 'true') setFlag('self');
-    const s = params.get('search');
-    if (s) setQuery(s);
-  }, []);
 
   /* Apply theme to the document root. */
   useEffect(() => {
@@ -383,7 +452,7 @@ export function StoreShell({ apps, categories, locale, dict }: StoreShellProps) 
 
   const cycleTheme = () => {
     const next: ThemePref = theme === 'light' ? 'dark' : theme === 'dark' ? 'auto' : 'light';
-    setTheme(next);
+    updatePrefs({ theme: next });
     try {
       localStorage.setItem('theme', next);
     } catch {
@@ -393,7 +462,7 @@ export function StoreShell({ apps, categories, locale, dict }: StoreShellProps) 
 
   const toggleView = () => {
     const next: ViewMode = view === 'grid' ? 'list' : 'grid';
-    setView(next);
+    updatePrefs({ view: next });
     try {
       localStorage.setItem('wp_view', next);
     } catch {
