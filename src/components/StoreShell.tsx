@@ -88,6 +88,7 @@ const UI = {
     emptyClear: '清除筛选',
     footerNote: '精选网页应用集合',
     footerBuilt: '构建于',
+    footerPrior: '前期',
     detailNote: '作者点评',
     detailDetails: '详情',
     detailOpen: '打开应用',
@@ -145,6 +146,7 @@ const UI = {
     emptyClear: 'Clear filters',
     footerNote: 'A curated collection of web apps',
     footerBuilt: 'Built with',
+    footerPrior: 'previously',
     detailNote: "Editor's note",
     detailDetails: 'Details',
     detailOpen: 'Open app',
@@ -777,8 +779,19 @@ export function StoreShell({ apps, categories, locale, dict }: StoreShellProps) 
               <span className="f-dot" aria-hidden="true" />
               <span>{ui.footerNote}</span>
             </span>
-            <span>
-              {ui.footerBuilt} <span className="f-stack">opendesign + ds</span>
+            <span className="f-stack">
+              {ui.footerBuilt} <span>opendesign + ds</span>
+              {' · '}
+              <span>
+                {ui.footerPrior}{' '}
+                <a href="https://opencode.ai/" target="_blank" rel="noopener noreferrer">
+                  opencode
+                </a>
+                {' + '}
+                <a href="https://www.minimaxi.com/" target="_blank" rel="noopener noreferrer">
+                  minimax
+                </a>
+              </span>
             </span>
           </footer>
         </main>

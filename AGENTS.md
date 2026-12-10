@@ -4,7 +4,7 @@ This document provides guidelines for AI agents working on this codebase.
 
 ## Project Overview
 
-A Next.js web application that serves as an app store for webapps (PWA support). Built with Next.js 16, TypeScript, and Tailwind CSS v4. The front-end UI is rewritten with the `opendesign + ds` design system, so new UI work should use its design tokens and components instead of ad-hoc styles.
+A Next.js web application that serves as an app store for webapps (PWA support). Built with Next.js 16, TypeScript, and Tailwind CSS v4. The front-end UI is now built with the `opendesign + ds` design system; earlier revisions were built with `opencode + minimax`. New UI work should use the `opendesign + ds` tokens and components instead of ad-hoc styles.
 
 ## Commands
 
