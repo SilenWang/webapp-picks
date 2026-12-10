@@ -778,14 +778,7 @@ export function StoreShell({ apps, categories, locale, dict }: StoreShellProps) 
               <span>{ui.footerNote}</span>
             </span>
             <span>
-              {ui.footerBuilt}{' '}
-              <a href="https://opencode.ai/" target="_blank" rel="noopener noreferrer">
-                opencode
-              </a>{' '}
-              &amp;{' '}
-              <a href="https://www.minimaxi.com/" target="_blank" rel="noopener noreferrer">
-                minimax
-              </a>
+              {ui.footerBuilt} <span className="f-stack">opendesign + ds</span>
             </span>
           </footer>
         </main>

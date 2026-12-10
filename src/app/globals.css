@@ -862,6 +862,9 @@ a:hover {
 .footer a:hover {
   color: var(--fg);
 }
+.footer .f-stack {
+  color: var(--muted);
+}
 
 /* ---------- Dialogs ---------- */
 dialog.detail,
